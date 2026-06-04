@@ -1,0 +1,9 @@
+endpoints:
+  custom:
+    - name: "avots"
+      apiKey: "${AVOTS_API_KEY}"
+      baseURL: "https://api.avots.ai/openai/v1"
+      models:
+        default: ["anthropic/claude-sonnet-4.6"]
+        fetch: true
+      modelDisplayLabel: "avots"
