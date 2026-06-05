@@ -10,7 +10,7 @@ Model:     anthropic/claude-sonnet-4.6   (or any id from the table below)
 
 It implements `POST /v1/chat/completions` (streaming and non-streaming) and `GET /v1/models` in the exact OpenAI format, so existing OpenAI clients and SDKs work unchanged. Requests bill per call against your avots balance — the same balance used by the web app, Telegram bot and the [MCP server](https://github.com/avotsai/avots-mcp).
 
-> **Same key, two surfaces.** Your `av_mcp_` key also authenticates the avots **MCP server** (`https://mcp.avots.ai/`) for image / video / audio / avatar **tools**. The OpenAI API is the *model* (chat); MCP is the *tools*. They are separate connections on one key — see [avots-mcp](https://github.com/avotsai/avots-mcp).
+> **Same key, two surfaces.** Your `av_mcp_` key also authenticates the avots **MCP server** (`https://mcp.avots.ai/`) for image / video / audio / avatar **tools**. The OpenAI API is the *model* (chat, with full OpenAI [function calling](#function-calling-tools)); MCP adds avots's own *generation tools* (image / video / audio). They are separate connections on one key — see [avots-mcp](https://github.com/avotsai/avots-mcp).
 
 ## Quick start
 
@@ -67,6 +67,32 @@ console.log(r.choices[0].message.content);
 | **Node.js SDK** | [docs/node.md](docs/node.md) | `new OpenAI({ baseURL, apiKey })` |
 
 Ready-to-paste config snippets live under [`examples/`](examples/). Web versions of every guide (10 languages): [avots.ai/openai](https://avots.ai/openai).
+
+## Function calling (tools)
+
+Standard OpenAI **function / tool calling** works out of the box. The endpoint forwards `tools`, `tool_choice` and `parallel_tool_calls` (plus the legacy `functions` / `function_call`) to the model and streams `tool_calls` back, so agent frameworks like **LangChain, LlamaIndex, Langflow and n8n** get real tool calls. Whether a request actually calls a tool depends on the model you pick — Claude, GPT and Gemini all support it.
+
+> Not to be confused with the avots **MCP** tools above: those are avots's own image / video / audio generation tools, exposed as a *separate* MCP connection. **This** is *your own* functions, defined per request in the OpenAI format.
+
+```bash
+curl https://api.avots.ai/openai/v1/chat/completions \
+  -H "Authorization: Bearer av_mcp_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "anthropic/claude-opus-4.8",
+    "messages": [{"role": "user", "content": "What is the weather in Riga? Call the tool."}],
+    "tools": [{
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get current weather for a city",
+        "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}
+      }
+    }],
+    "tool_choice": "auto"
+  }'
+# → choices[0].message.tool_calls[0].function = get_weather({"city": "Riga"})
+```
 
 ## Models and prices
 
