@@ -2,28 +2,32 @@
 
 Hermes works with any OpenAI-compatible API. Point it at avots with a base URL, key and model.
 
-Base URL `https://api.avots.ai/openai/v1` · key `av_mcp_YOUR_KEY` (mint at https://app.avots.ai/#/settings/openai) · model `anthropic/claude-sonnet-4.6`.
+Base URL `https://api.avots.ai/openai/v1` · key `av_mcp_YOUR_KEY` (mint at https://app.avots.ai/#/settings/openai) · model `anthropic/claude-sonnet-5.6`.
 
 ## Setup
 
-1. **Open settings** — In the CLI run hermes model and pick Custom Endpoint, or open Settings in desktop builds.
-2. **Set base URL and key** — Use https://api.avots.ai/openai/v1 and av_mcp_YOUR_KEY. On .env builds use BASE_URL and OPENAI_API_KEY.
-3. **Pick a model** — Set the model to anthropic/claude-sonnet-4.6.
+1. Run hermes model and pick Custom endpoint.
+2. Enter https://api.avots.ai/openai/v1 as the API base URL and av_mcp_YOUR_KEY as the API key.
+3. Enter anthropic/claude-sonnet-5.6 as the model name.
+
+Or write the same settings to ~/.hermes/config.yaml yourself:
 
 ```
-BASE_URL=https://api.avots.ai/openai/v1
-OPENAI_API_KEY=av_mcp_YOUR_KEY
-MODEL=anthropic/claude-sonnet-4.6
+model:
+  provider: custom
+  default: anthropic/claude-sonnet-5.6
+  base_url: https://api.avots.ai/openai/v1
+  api_key: av_mcp_YOUR_KEY
 ```
 
-(Hermes · .env — see [`examples/hermes.env`](../examples/hermes.env))
+(~/.hermes/config.yaml, see [`examples/hermes.yaml`](../examples/hermes.yaml))
 
-> Field names vary by build (BASE_URL vs API Endpoint); the constants are the avots base URL, your key and the model id.
+> Hermes Agent reads the endpoint and the model from config.yaml, not from .env. Community desktop builds have their own settings screen; the base URL, key and model id are the same there.
 
 ## Verify
 
-Send a short prompt; you should get a reply from anthropic/claude-sonnet-4.6.
+Send a short prompt; you should get a reply from anthropic/claude-sonnet-5.6.
 
 ## More
 
-Web guide (10 languages): https://avots.ai/openai/hermes
+Web guide (14 languages): https://avots.ai/openai/hermes

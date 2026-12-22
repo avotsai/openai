@@ -5,7 +5,7 @@ client = OpenAI(
     base_url="https://api.avots.ai/openai/v1",
 )
 r = client.chat.completions.create(
-    model="anthropic/claude-sonnet-4.6",
+    model="anthropic/claude-sonnet-5.6",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(r.choices[0].message.content)

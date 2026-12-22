@@ -1,6 +1,7 @@
+# Add this entry to ~/.continue/config.yaml. A new file also needs name and version at the top level.
 models:
   - name: Claude Sonnet (avots)
     provider: openai
-    model: anthropic/claude-sonnet-4.6
+    model: anthropic/claude-sonnet-5.6
     apiBase: https://api.avots.ai/openai/v1
     apiKey: av_mcp_YOUR_KEY

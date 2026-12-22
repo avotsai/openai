@@ -1,9 +1,10 @@
+# Merge this into your librechat.yaml. A new file also needs a version line at the top.
 endpoints:
   custom:
     - name: "avots"
       apiKey: "${AVOTS_API_KEY}"
       baseURL: "https://api.avots.ai/openai/v1"
       models:
-        default: ["anthropic/claude-sonnet-4.6"]
+        default: ["anthropic/claude-sonnet-5.6"]
         fetch: true
       modelDisplayLabel: "avots"

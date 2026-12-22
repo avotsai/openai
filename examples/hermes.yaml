@@ -1,0 +1,5 @@
+model:
+  provider: custom
+  default: anthropic/claude-sonnet-5.6
+  base_url: https://api.avots.ai/openai/v1
+  api_key: av_mcp_YOUR_KEY

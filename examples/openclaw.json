@@ -1,12 +1,12 @@
 {
-  agents: { defaults: { model: { primary: "avots/claude-sonnet-4.6" } } },
+  agents: { defaults: { model: { primary: "avots/anthropic/claude-sonnet-5.6" } } },
   models: {
     providers: {
       avots: {
         baseUrl: "https://api.avots.ai/openai/v1",
         apiKey: "${AVOTS_API_KEY}",
         api: "openai-completions",
-        models: [ { id: "anthropic/claude-sonnet-4.6", name: "Claude Sonnet 4.6" } ]
+        models: [ { id: "anthropic/claude-sonnet-5.6", name: "Claude Sonnet 5.6" } ]
       }
     }
   }

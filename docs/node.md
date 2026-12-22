@@ -1,14 +1,14 @@
 # Node.js SDK
 
-The official openai npm package takes a baseURL (stable v4–v6).
+The official openai npm package takes a baseURL. Version 7 needs Node.js 22 or newer.
 
-Base URL `https://api.avots.ai/openai/v1` · key `av_mcp_YOUR_KEY` (mint at https://app.avots.ai/#/settings/openai) · model `anthropic/claude-sonnet-4.6`.
+Base URL `https://api.avots.ai/openai/v1` · key `av_mcp_YOUR_KEY` (mint at https://app.avots.ai/#/settings/openai) · model `anthropic/claude-sonnet-5.6`.
 
 ## Setup
 
-1. **Install** — npm install openai
-2. **Set baseURL and key** — Create the client with baseURL https://api.avots.ai/openai/v1 and your av_mcp_YOUR_KEY.
-3. **Call a model** — client.chat.completions.create({ model: "anthropic/claude-sonnet-4.6", messages: [...] }).
+1. Run npm install openai.
+2. Create the client with baseURL https://api.avots.ai/openai/v1 and your av_mcp_YOUR_KEY.
+3. Call client.chat.completions.create({ model: "anthropic/claude-sonnet-5.6", messages: [...] }).
 
 ```
 import OpenAI from "openai";
@@ -18,7 +18,7 @@ const client = new OpenAI({
   baseURL: "https://api.avots.ai/openai/v1",
 });
 const r = await client.chat.completions.create({
-  model: "anthropic/claude-sonnet-4.6",
+  model: "anthropic/claude-sonnet-5.6",
   messages: [{ role: "user", content: "Hello!" }],
 });
 console.log(r.choices[0].message.content);
@@ -30,8 +30,8 @@ console.log(r.choices[0].message.content);
 
 ## Verify
 
-Send a short prompt; you should get a reply from anthropic/claude-sonnet-4.6.
+Send a short prompt; you should get a reply from anthropic/claude-sonnet-5.6.
 
 ## More
 
-Web guide (10 languages): https://avots.ai/openai/node
+Web guide (14 languages): https://avots.ai/openai/node
