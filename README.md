@@ -112,7 +112,7 @@ Set the `model` field to any id below, or a lazy name like `claude` / `gpt` / `g
 | `anthropic/claude-haiku-5.5` | Fast Claude, 20x cheaper than Sonnet | 200 / 1,000 | ~1 |
 | `deepseek/deepseek-v4.1-flash` | Cheap reasoning | 300 / 1,300 | ~1 |
 | `google/gemini-3.1-flash-lite` | Fast and cheap | 500 / 3,000 | ~2 |
-| `nvidia/nemotron-3.5-super-vl:free` | Free NVIDIA open model, needs a positive balance | 0 | 0 |
+| `nvidia/nemotron-3.5-super-vl:free` | Free NVIDIA open model, needs purchased tokens on the account | 0 | 0 |
 
 1000⚡ is about $1. Prices as of 22 December 2026; the live list is at [api.avots.ai/openai/v1/pricing](https://api.avots.ai/openai/v1/pricing).
 
@@ -123,7 +123,7 @@ Set the `model` field to any id below, or a lazy name like `claude` / `gpt` / `g
 - The model id is free text in most clients: `anthropic/claude-sonnet-5.6` passes through unchanged. Only clients that read `GET /v1/models` show a dropdown.
 - Keep `/v1` on the base URL for every client except Chatbox. It appends `/v1/chat/completions` itself, so give it `https://api.avots.ai/openai`. See [docs/chatbox.md](docs/chatbox.md).
 - Billing is per request from your avots balance.
-- With only welcome tokens on the account, the API allows 25 calls a day, the free model included. With purchased tokens there is no daily limit.
+- The API works only with purchased tokens: a subscription or any token pack, the free model included. Without them a call returns `402 insufficient_quota`. Welcome and bonus tokens are spent in the web app and the Telegram bot.
 - Send the full id with its vendor prefix. A short or unknown name is replaced by one model per family: `gpt` goes to GPT-6.1 Sol, `claude` to Claude Sonnet 5.6, `gemini` to Gemini 3.1 Pro (3.1 Flash Lite when the name has `flash`), `grok` to Grok 4.3, `deepseek` to DeepSeek V4.1 Flash. So `claude-opus-5.6` without `anthropic/` runs Sonnet. An empty model also runs Sonnet.
 
 ## License
